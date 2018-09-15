@@ -8,10 +8,11 @@ from collections import Counter
 API_KEY = os.environ['MERAKI_API_KEY']
 DOMAN_NAME = os.environ['DOMAN_NAME']
 clients = []
-for org in meraki.myorgaccess(API_KEY):
-    for network in meraki.getnetworklist(API_KEY, org['id']):
-            for device in meraki.getnetworkdevices(API_KEY, network['id']):
-                clients.extend([client for client in meraki.getclients(API_KEY, device['serial']) if client['id'] not in [client['id'] for client in clients]])
+suppressprint = True
+for org in meraki.myorgaccess(API_KEY, suppressprint=suppressprint):
+    for network in meraki.getnetworklist(API_KEY, org['id'], suppressprint=suppressprint):
+            for device in meraki.getnetworkdevices(API_KEY, network['id'], suppressprint=suppressprint):
+                clients.extend([client for client in meraki.getclients(API_KEY, device['serial'], suppressprint=suppressprint) if client['id'] not in [client['id'] for client in clients]])
 
 for client in clients:
     if client['description']:
